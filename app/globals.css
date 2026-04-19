@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #f0f4f8;
+}
+
+.liquid-pill {
+  position: relative;
+  cursor: pointer;
+  border-radius: 100px;
+  padding: 13px 32px;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(20, 20, 40, 0.85);
+  letter-spacing: -0.01em;
+  border: none;
+  background: none;
+  outline: none;
+  user-select: none;
+}
+
+.liquid-pill canvas {
+  position: absolute;
+  inset: 0;
+  border-radius: 100px;
+  display: block;
+  pointer-events: none;
+}
+
+.liquid-pill span {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.grid-bg {
+  background-image: radial-gradient(#bec8d2 1.2px, transparent 1.2px);
+  background-size: 40px 40px;
+}
+
+.mouse-glow {
+  background: radial-gradient(circle 350px at var(--mouse-x) var(--mouse-y), rgba(14, 165, 233, 0.08), transparent 80%);
+}
+
+.group:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-inner {
+  transform: rotateY(0deg);
+}
+
+.group:hover .flip-card-inner {
+  transform: rotateY(180deg) scale(1.04);
+}
+
+.group:hover .flip-card-inner {
+  transform: rotateY(180deg) scale(1.08);
+}
+
+.group:hover .flip-card-inner .card-back::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%);
+  border-radius: inherit;
+  animation: glass-shimmer 1.2s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes glass-shimmer {
+  0%   { left: -60%; opacity: 0; }
+  20%  { opacity: 1; }
+  100% { left: 120%; opacity: 0; }
+}
