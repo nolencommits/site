@@ -97,6 +97,8 @@ export default function Home() {
   const { displayed: line2 } = useTypewriter('Schools.', 80, line2Start)
   const cards = useScrollReveal(0.1)
   const email = useScrollReveal(0.1)
+  const scrollSectionRef = useRef(null)
+  const [scrollProg, setScrollProg] = useState(0)
 
   useEffect(() => {
     const buttons = [
@@ -149,6 +151,19 @@ export default function Home() {
       glasses.forEach(g => g.destroy())
       navGlass.destroy()
     }
+  }, [])
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!scrollSectionRef.current) return
+      const el = scrollSectionRef.current
+      const rect = el.getBoundingClientRect()
+      const totalScrollable = el.offsetHeight - window.innerHeight
+      const progress = Math.max(0, Math.min(1, -rect.top / totalScrollable))
+      setScrollProg(progress)
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   return (
@@ -252,6 +267,97 @@ export default function Home() {
           </div>
         </div>
       </main>
+
+      {/* Scroll-driven admin panel reveal */}
+      <div ref={scrollSectionRef} style={{ height: '320vh' }} className="relative z-10">
+        <div className="sticky top-0 h-screen overflow-hidden flex flex-col items-center justify-center">
+          {/* White fade overlay */}
+          <div className="absolute inset-0 pointer-events-none" style={{ background: '#fff', opacity: Math.min(1, scrollProg / 0.25) }} />
+
+          {/* Screen mock */}
+          <div className="relative z-10 w-full max-w-5xl px-6" style={{
+            transform: `scale(${0.12 + Math.min(scrollProg / 0.78, 1) * 0.88})`,
+            opacity: Math.min(1, scrollProg / 0.08),
+            transformOrigin: 'center center',
+            willChange: 'transform',
+          }}>
+            <div className="rounded-3xl overflow-hidden shadow-2xl" style={{ background: 'rgba(255,255,255,0.82)', backdropFilter: 'blur(32px)', border: '1px solid rgba(255,255,255,0.9)' }}>
+              {/* Browser chrome */}
+              <div className="flex items-center gap-2 px-5 py-3.5 border-b border-slate-100 bg-white/90">
+                <div className="flex gap-1.5">
+                  <div className="w-3 h-3 rounded-full bg-red-300"></div>
+                  <div className="w-3 h-3 rounded-full bg-yellow-300"></div>
+                  <div className="w-3 h-3 rounded-full bg-green-300"></div>
+                </div>
+                <span className="text-xs text-slate-400 font-medium ml-2">portal.orbyss.one</span>
+              </div>
+              {/* Dashboard */}
+              <div className="p-6 space-y-4 pointer-events-none select-none">
+                {/* Top bar */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500 shadow-lg shadow-red-200">
+                    <span className="material-symbols-outlined text-white text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>crisis_alert</span>
+                    <span className="text-xs font-black text-white tracking-wide">Initiate Lockdown</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Lincoln High School</span>
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200">
+                      <span className="material-symbols-outlined text-sky-500 text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>verified_user</span>
+                      <span className="text-xs font-black text-sky-600">Admin Override</span>
+                    </div>
+                  </div>
+                </div>
+                {/* Stats */}
+                <div className="grid grid-cols-3 gap-3">
+                  {[
+                    { label: 'Active Visitors', value: '12', icon: 'person' },
+                    { label: 'Open Alerts', value: '0', icon: 'notifications' },
+                    { label: 'Staff On Site', value: '68', icon: 'groups' },
+                  ].map(c => (
+                    <div key={c.label} className="p-4 rounded-2xl bg-white/70 border border-white">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="material-symbols-outlined text-slate-400 text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>{c.icon}</span>
+                        <span className="w-2 h-2 rounded-full bg-green-400"></span>
+                      </div>
+                      <div className="text-xl font-black text-slate-800">{c.value}</div>
+                      <div className="text-xs text-slate-500 font-medium mt-0.5">{c.label}</div>
+                    </div>
+                  ))}
+                </div>
+                {/* Recent Activity */}
+                <div className="p-4 rounded-2xl bg-white/70 border border-white">
+                  <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Recent Activity</div>
+                  {[
+                    { time: '8:42 AM', text: 'Visitor John Smith checked in', dot: 'bg-green-400' },
+                    { time: '8:31 AM', text: 'Staff alert sent — all departments', dot: 'bg-sky-400' },
+                    { time: '8:15 AM', text: 'Door sensor B-12 went offline', dot: 'bg-yellow-400' },
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-start gap-3 py-1.5 border-b border-slate-100 last:border-0">
+                      <span className={`w-2 h-2 rounded-full mt-1.5 flex-shrink-0 ${item.dot}`}></span>
+                      <div>
+                        <div className="text-xs font-semibold text-slate-700">{item.text}</div>
+                        <div className="text-xs text-slate-400">{item.time}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* CTA */}
+          <div className="absolute bottom-16 left-0 right-0 z-10 text-center transition-all duration-300" style={{
+            opacity: Math.max(0, (scrollProg - 0.82) / 0.12),
+            transform: `translateY(${Math.max(0, (1 - (scrollProg - 0.82) / 0.12)) * 16}px)`,
+          }}>
+            <p className="text-lg font-semibold text-slate-500 mb-5">See how it works for your school.</p>
+            <a href="/tutorial" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-primary transition-all duration-300 hover:scale-105">
+              Take the Tutorial
+              <span className="material-symbols-outlined text-base">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
 
       <footer className="w-full py-12 bg-white/40 border-t border-slate-200/50 backdrop-blur-md font-manrope text-sm flex flex-col items-center px-12 relative z-10">
         <div className="font-bold text-slate-900 mb-6">Orbyss</div>
