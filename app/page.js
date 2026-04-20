@@ -270,7 +270,7 @@ export default function Home() {
 
       {/* Scroll-driven admin panel reveal */}
       <div ref={scrollSectionRef} style={{ height: '220vh' }} className="relative z-10">
-        <div className="sticky top-0 h-screen flex flex-col items-center justify-center" style={{ paddingTop: '88px', paddingBottom: '48px' }}>
+        <div className="sticky top-0 h-screen flex items-center justify-center">
 
           {/* White bg fade */}
           <div className="absolute inset-0 pointer-events-none" style={{ background: '#f8faff', opacity: Math.min(1, scrollProg / 0.18) }} />
@@ -280,19 +280,20 @@ export default function Home() {
             background: `radial-gradient(ellipse 70% 50% at 50% 62%, rgba(99,102,241,${Math.min(0.18, scrollProg * 0.22)}) 0%, rgba(59,130,246,${Math.min(0.10, scrollProg * 0.13)}) 45%, transparent 75%)`,
           }} />
 
-          {/* Header */}
-          <div className="relative z-10 text-center mb-6 px-6" style={{
+          {/* Header — pinned just below nav */}
+          <div className="absolute left-0 right-0 z-10 text-center px-6" style={{
+            top: '96px',
             opacity: Math.min(1, scrollProg / 0.18),
-            transform: `translateY(${Math.max(0, (1 - scrollProg / 0.18) * 30)}px)`,
+            transform: `translateY(${Math.max(0, (1 - scrollProg / 0.18) * 20)}px)`,
           }}>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 border border-red-100 mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 border border-red-100 mb-3">
               <span className="material-symbols-outlined text-red-500 text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>crisis_alert</span>
               <span className="text-xs font-bold text-red-600 uppercase tracking-widest">One of many systems</span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">Our Emergency<br />Management System</h2>
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">Our Emergency Management System</h2>
           </div>
 
-          {/* Screen mock */}
+          {/* Screen mock — centered in viewport */}
           <div className="relative z-10 w-full max-w-4xl px-6" style={{
             transform: `perspective(700px) rotateX(${Math.max(0, (1 - scrollProg / 0.82) * 76)}deg) scale(${0.28 + Math.min(scrollProg / 0.82, 1) * 0.58})`,
             opacity: Math.min(1, scrollProg / 0.06),
@@ -365,8 +366,8 @@ export default function Home() {
             </div>
           </div>
 
-          {/* CTA */}
-          <div className="relative z-10 text-center mt-6 px-6" style={{
+          {/* CTA — pinned above bottom edge */}
+          <div className="absolute bottom-10 left-0 right-0 z-10 text-center px-6" style={{
             opacity: Math.max(0, (scrollProg - 0.8) / 0.16),
             transform: `translateY(${Math.max(0, (1 - (scrollProg - 0.8) / 0.16)) * 20}px)`,
           }}>
