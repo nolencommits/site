@@ -138,7 +138,7 @@ export default function Contact() {
 
   const [errors, setErrors] = useState({})
 
-  const handleSubmit = e => {
+  const handleSubmit = async e => {
     e.preventDefault()
     const newErrors = {}
     if (!form.name.trim()) newErrors.name = 'Name is required'
@@ -151,6 +151,11 @@ export default function Contact() {
       return
     }
     setErrors({})
+    await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(form),
+    })
     setSubmitted(true)
   }
 
