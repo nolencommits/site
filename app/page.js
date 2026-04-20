@@ -269,20 +269,31 @@ export default function Home() {
       </main>
 
       {/* Scroll-driven admin panel reveal */}
-      <div ref={scrollSectionRef} style={{ height: '320vh' }} className="relative z-10">
-        <div className="sticky top-0 h-screen overflow-hidden flex flex-col items-center justify-center">
+      <div ref={scrollSectionRef} style={{ height: '200vh' }} className="relative z-10">
+        <div className="sticky top-0 h-screen overflow-hidden flex flex-col items-center justify-center gap-6 px-6">
           {/* White fade overlay */}
-          <div className="absolute inset-0 pointer-events-none" style={{ background: '#fff', opacity: Math.min(1, scrollProg / 0.25) }} />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: '#fff', opacity: Math.min(1, scrollProg / 0.2) }} />
+
+          {/* Header */}
+          <div className="relative z-10 text-center" style={{
+            opacity: Math.min(1, scrollProg / 0.15),
+            transform: `translateY(${Math.max(0, (1 - scrollProg / 0.15) * 24)}px)`,
+          }}>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 border border-red-100 mb-4">
+              <span className="material-symbols-outlined text-red-500 text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>crisis_alert</span>
+              <span className="text-xs font-bold text-red-600 uppercase tracking-widest">One of many systems</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">Our Emergency<br />Management System</h2>
+          </div>
 
           {/* Screen mock */}
-          <div className="relative z-10 w-full max-w-5xl px-6" style={{
-            transform: `perspective(1100px) rotateX(${Math.max(0, (1 - scrollProg / 0.78) * 32)}deg) scale(${0.12 + Math.min(scrollProg / 0.78, 1) * 0.88})`,
-            opacity: Math.min(1, scrollProg / 0.08),
-            transformOrigin: 'center bottom',
+          <div className="relative z-10 w-full max-w-5xl" style={{
+            transform: `perspective(900px) rotateX(${Math.max(0, (1 - scrollProg / 0.85) * 28)}deg) scale(${0.35 + Math.min(scrollProg / 0.85, 1) * 0.65})`,
+            opacity: Math.min(1, scrollProg / 0.1),
+            transformOrigin: 'center top',
             willChange: 'transform',
           }}>
-            <div className="rounded-3xl overflow-hidden shadow-2xl" style={{ background: 'rgba(255,255,255,0.82)', backdropFilter: 'blur(32px)', border: '1px solid rgba(255,255,255,0.9)' }}>
-              {/* Browser chrome */}
+            <div className="rounded-3xl overflow-hidden shadow-2xl" style={{ background: 'rgba(255,255,255,0.88)', backdropFilter: 'blur(32px)', border: '1px solid rgba(226,232,240,0.8)' }}>
               <div className="flex items-center gap-2 px-5 py-3.5 border-b border-slate-100 bg-white/90">
                 <div className="flex gap-1.5">
                   <div className="w-3 h-3 rounded-full bg-red-300"></div>
@@ -291,9 +302,7 @@ export default function Home() {
                 </div>
                 <span className="text-xs text-slate-400 font-medium ml-2">portal.orbyss.one</span>
               </div>
-              {/* Dashboard */}
               <div className="p-6 space-y-4 pointer-events-none select-none">
-                {/* Top bar */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500 shadow-lg shadow-red-200">
                     <span className="material-symbols-outlined text-white text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>crisis_alert</span>
@@ -307,14 +316,13 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-                {/* Stats */}
                 <div className="grid grid-cols-3 gap-3">
                   {[
                     { label: 'Active Visitors', value: '12', icon: 'person' },
                     { label: 'Open Alerts', value: '0', icon: 'notifications' },
                     { label: 'Staff On Site', value: '68', icon: 'groups' },
                   ].map(c => (
-                    <div key={c.label} className="p-4 rounded-2xl bg-white/70 border border-white">
+                    <div key={c.label} className="p-4 rounded-2xl bg-white/70 border border-slate-100">
                       <div className="flex items-center justify-between mb-2">
                         <span className="material-symbols-outlined text-slate-400 text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>{c.icon}</span>
                         <span className="w-2 h-2 rounded-full bg-green-400"></span>
@@ -324,8 +332,7 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-                {/* Recent Activity */}
-                <div className="p-4 rounded-2xl bg-white/70 border border-white">
+                <div className="p-4 rounded-2xl bg-white/70 border border-slate-100">
                   <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Recent Activity</div>
                   {[
                     { time: '8:42 AM', text: 'Visitor John Smith checked in', dot: 'bg-green-400' },
@@ -346,13 +353,13 @@ export default function Home() {
           </div>
 
           {/* CTA */}
-          <div className="absolute bottom-16 left-0 right-0 z-10 text-center transition-all duration-300" style={{
-            opacity: Math.max(0, (scrollProg - 0.82) / 0.12),
-            transform: `translateY(${Math.max(0, (1 - (scrollProg - 0.82) / 0.12)) * 16}px)`,
+          <div className="relative z-10 text-center" style={{
+            opacity: Math.max(0, (scrollProg - 0.78) / 0.18),
+            transform: `translateY(${Math.max(0, (1 - (scrollProg - 0.78) / 0.18)) * 16}px)`,
           }}>
-            <p className="text-lg font-semibold text-slate-500 mb-5">See how it works for your school.</p>
+            <p className="text-sm font-semibold text-slate-400 mb-3">This is just one of our systems — take a guided walkthrough.</p>
             <a href="/tutorial" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-primary transition-all duration-300 hover:scale-105">
-              Take the Tutorial
+              Try the Emergency Management Tutorial
               <span className="material-symbols-outlined text-base">arrow_forward</span>
             </a>
           </div>
