@@ -270,7 +270,7 @@ export default function Home() {
 
       {/* Scroll-driven admin panel reveal */}
       <div ref={scrollSectionRef} style={{ height: '220vh' }} className="relative z-10">
-        <div className="sticky top-0 h-screen flex flex-col items-center justify-center" style={{ paddingTop: '88px' }}>
+        <div className="sticky top-0 h-screen flex flex-col items-center justify-center" style={{ paddingTop: '88px', paddingBottom: '48px' }}>
 
           {/* White bg fade */}
           <div className="absolute inset-0 pointer-events-none" style={{ background: '#f8faff', opacity: Math.min(1, scrollProg / 0.18) }} />
@@ -293,8 +293,8 @@ export default function Home() {
           </div>
 
           {/* Screen mock */}
-          <div className="relative z-10 w-full max-w-5xl px-6" style={{
-            transform: `perspective(700px) rotateX(${Math.max(0, (1 - scrollProg / 0.82) * 76)}deg) scale(${0.28 + Math.min(scrollProg / 0.82, 1) * 0.65})`,
+          <div className="relative z-10 w-full max-w-4xl px-6" style={{
+            transform: `perspective(700px) rotateX(${Math.max(0, (1 - scrollProg / 0.82) * 76)}deg) scale(${0.28 + Math.min(scrollProg / 0.82, 1) * 0.58})`,
             opacity: Math.min(1, scrollProg / 0.06),
             transformOrigin: 'center 30%',
             willChange: 'transform',
