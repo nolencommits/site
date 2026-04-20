@@ -1,6 +1,9 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import FloatingOrbs from './components/FloatingOrbs'
+import useTypewriter from './components/useTypewriter'
+import useScrollReveal from './components/useScrollReveal'
 
 class LiquidGlass {
   constructor(canvas, el, opts = {}) {
@@ -88,6 +91,12 @@ export default function Home() {
   const cv2Ref = useRef(null)
   const navRef = useRef(null)
   const navCvRef = useRef(null)
+  const { displayed: line1, done: line1Done } = useTypewriter('Future-Proofing', 60, 400)
+  const [line2Start, setLine2Start] = useState(99999)
+  useEffect(() => { if (line1Done) setLine2Start(120) }, [line1Done])
+  const { displayed: line2 } = useTypewriter('Schools.', 80, line2Start)
+  const cards = useScrollReveal(0.1)
+  const email = useScrollReveal(0.1)
 
   useEffect(() => {
     const buttons = [
@@ -144,6 +153,7 @@ export default function Home() {
 
   return (
     <>
+      <FloatingOrbs />
       <div className="fixed inset-0 pointer-events-none z-0" id="interactive-bg">
         <div className="absolute inset-0 grid-bg opacity-40"></div>
         <div className="absolute inset-0 mouse-glow"></div>
@@ -175,9 +185,9 @@ export default function Home() {
               <span className="flex h-2 w-2 rounded-full bg-primary-container animate-pulse"></span>
               <span className="text-xs font-bold tracking-widest text-on-surface-variant uppercase">Coming Soon</span>
             </div>
-            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-on-surface leading-[1.1]">
-              Future-Proofing <br />
-              <span className="text-primary">Schools.</span>
+            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-on-surface leading-[1.1] min-h-[1.1em]">
+              {line1}<br />
+              <span className="text-primary">{line2}<span className={`inline-block w-[3px] h-[0.85em] bg-primary align-middle ml-1 ${line2 === 'Schools.' ? 'animate-pulse' : 'animate-pulse'}`} style={{marginBottom:'0.05em'}}></span></span>
             </h1>
             <p className="text-lg md:text-xl text-on-surface-variant max-w-2xl mx-auto leading-relaxed font-medium">
               We collaborate with schools to solve challenges in safety, communication, and campus flow.
@@ -232,7 +242,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="pt-8">
+          <div ref={email.ref} className={`pt-8 transition-all duration-700 delay-200 ${email.visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             <div className="flex flex-col md:flex-row items-center gap-2 p-2 rounded-full bg-white/80 border border-white shadow-lg max-w-lg mx-auto backdrop-blur-md transition-all duration-300 ease-out hover:scale-105 hover:shadow-2xl hover:shadow-primary/10">
               <input className="w-full bg-transparent border-none focus:ring-0 px-6 py-3 text-on-surface placeholder:text-on-surface-variant/50 font-medium" placeholder="Enter your email for updates" type="email" />
               <button className="w-full md:w-auto whitespace-nowrap bg-on-background text-white px-8 py-3 rounded-full font-bold hover:bg-primary transition-all duration-300">

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import FloatingOrbs from '../components/FloatingOrbs'
 
 class LiquidGlass {
   constructor(canvas, el, opts = {}) {
@@ -155,6 +156,7 @@ export default function Contact() {
 
   return (
     <>
+      <FloatingOrbs />
       <div className="fixed inset-0 pointer-events-none z-0" id="interactive-bg">
         <div className="absolute inset-0 grid-bg opacity-40"></div>
         <div className="absolute inset-0 mouse-glow"></div>
