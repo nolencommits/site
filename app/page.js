@@ -276,9 +276,9 @@ export default function Home() {
 
           {/* Screen mock */}
           <div className="relative z-10 w-full max-w-5xl px-6" style={{
-            transform: `scale(${0.12 + Math.min(scrollProg / 0.78, 1) * 0.88})`,
+            transform: `perspective(1100px) rotateX(${Math.max(0, (1 - scrollProg / 0.78) * 32)}deg) scale(${0.12 + Math.min(scrollProg / 0.78, 1) * 0.88})`,
             opacity: Math.min(1, scrollProg / 0.08),
-            transformOrigin: 'center center',
+            transformOrigin: 'center bottom',
             willChange: 'transform',
           }}>
             <div className="rounded-3xl overflow-hidden shadow-2xl" style={{ background: 'rgba(255,255,255,0.82)', backdropFilter: 'blur(32px)', border: '1px solid rgba(255,255,255,0.9)' }}>
