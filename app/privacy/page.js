@@ -70,7 +70,7 @@ export default function Privacy() {
             <section>
               <h2 className="text-2xl font-bold text-on-surface mb-3">6. Contact Us</h2>
               <p>
-                If you have questions or comments about this Privacy Policy, please contact us at privacy@tailoredsolutions.com
+                If you have questions or comments about this Privacy Policy, please contact us at privacy@orbyss.one
               </p>
             </section>
           </div>
