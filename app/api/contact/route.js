@@ -6,7 +6,7 @@ export async function POST(request) {
     const { name, email, school, message } = await request.json()
 
     await resend.emails.send({
-      from: 'Orbyss Contact <onboarding@resend.dev>',
+      from: 'Orbyss Contact <hello@orbyss.one>',
       to: process.env.CONTACT_EMAIL,
       replyTo: email,
       subject: `New message from ${name} — ${school}`,
