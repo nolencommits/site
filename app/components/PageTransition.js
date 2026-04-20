@@ -16,6 +16,10 @@ export default function PageTransition({ children }) {
       el.style.transition = 'opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1)'
       el.style.opacity = '1'
       el.style.transform = 'translateY(0px)'
+      el.addEventListener('transitionend', () => {
+        el.style.transform = ''
+        el.style.transition = ''
+      }, { once: true })
     }, 30)
     return () => clearTimeout(t)
   }, [pathname])
