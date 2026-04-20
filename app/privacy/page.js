@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import NavBar from '../components/NavBar'
 
 export default function Privacy() {
   return (
@@ -8,21 +9,7 @@ export default function Privacy() {
         <div className="absolute inset-0 mouse-glow"></div>
       </div>
 
-      <nav className="fixed top-0 w-full z-50 bg-white/40 backdrop-blur-xl border-b border-white/20">
-        <div className="flex justify-between items-center max-w-7xl mx-auto px-8 py-6">
-          <Link href="/" className="text-2xl font-black text-slate-900 font-manrope antialiased tracking-tight">
-            Tailored Solutions
-          </Link>
-          <div className="flex items-center gap-4">
-            <a className="px-6 py-2.5 rounded-full liquid-glass border border-white/40 text-slate-600 font-semibold hover:bg-white/80 transition-all duration-300 text-sm" href="#">
-              About Us
-            </a>
-            <a className="px-6 py-2.5 rounded-full liquid-glass border border-white/40 text-slate-600 font-semibold hover:bg-white/80 transition-all duration-300 text-sm" href="#">
-              Contact
-            </a>
-          </div>
-        </div>
-      </nav>
+      <NavBar />
 
       <main className="relative min-h-screen flex flex-col items-center px-6 pt-32 pb-12 z-10">
         <div className="max-w-3xl w-full">
