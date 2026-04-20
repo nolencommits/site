@@ -264,7 +264,7 @@ export default function Contact() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
-              { icon: 'mail', label: 'Email', value: 'hello@tailoredsolutions.com' },
+              { icon: 'mail', label: 'Email', value: 'hello@orbyss.one' },
               { icon: 'schedule', label: 'Response Time', value: 'Within 1 business day' },
               { icon: 'location_on', label: 'Serving', value: 'K-12 Schools Nationwide' },
             ].map(({ icon, label, value }) => (
