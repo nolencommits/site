@@ -269,15 +269,21 @@ export default function Home() {
       </main>
 
       {/* Scroll-driven admin panel reveal */}
-      <div ref={scrollSectionRef} style={{ height: '200vh' }} className="relative z-10">
-        <div className="sticky top-0 h-screen overflow-hidden flex flex-col items-center justify-center gap-6 px-6">
-          {/* White fade overlay */}
-          <div className="absolute inset-0 pointer-events-none" style={{ background: '#fff', opacity: Math.min(1, scrollProg / 0.2) }} />
+      <div ref={scrollSectionRef} style={{ height: '220vh' }} className="relative z-10">
+        <div className="sticky top-0 h-screen flex flex-col items-center justify-center" style={{ paddingTop: '88px' }}>
+
+          {/* White bg fade */}
+          <div className="absolute inset-0 pointer-events-none" style={{ background: '#f8faff', opacity: Math.min(1, scrollProg / 0.18) }} />
+
+          {/* Glow bloom behind screen */}
+          <div className="absolute inset-0 pointer-events-none z-0" style={{
+            background: `radial-gradient(ellipse 70% 50% at 50% 62%, rgba(99,102,241,${Math.min(0.18, scrollProg * 0.22)}) 0%, rgba(59,130,246,${Math.min(0.10, scrollProg * 0.13)}) 45%, transparent 75%)`,
+          }} />
 
           {/* Header */}
-          <div className="relative z-10 text-center" style={{
-            opacity: Math.min(1, scrollProg / 0.15),
-            transform: `translateY(${Math.max(0, (1 - scrollProg / 0.15) * 24)}px)`,
+          <div className="relative z-10 text-center mb-6 px-6" style={{
+            opacity: Math.min(1, scrollProg / 0.18),
+            transform: `translateY(${Math.max(0, (1 - scrollProg / 0.18) * 30)}px)`,
           }}>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 border border-red-100 mb-4">
               <span className="material-symbols-outlined text-red-500 text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>crisis_alert</span>
@@ -287,20 +293,27 @@ export default function Home() {
           </div>
 
           {/* Screen mock */}
-          <div className="relative z-10 w-full max-w-5xl" style={{
-            transform: `perspective(900px) rotateX(${Math.max(0, (1 - scrollProg / 0.85) * 28)}deg) scale(${0.35 + Math.min(scrollProg / 0.85, 1) * 0.65})`,
-            opacity: Math.min(1, scrollProg / 0.1),
-            transformOrigin: 'center top',
+          <div className="relative z-10 w-full max-w-5xl px-6" style={{
+            transform: `perspective(700px) rotateX(${Math.max(0, (1 - scrollProg / 0.82) * 76)}deg) scale(${0.28 + Math.min(scrollProg / 0.82, 1) * 0.65})`,
+            opacity: Math.min(1, scrollProg / 0.06),
+            transformOrigin: 'center 30%',
             willChange: 'transform',
+            filter: `drop-shadow(0 ${30 + (1 - Math.min(scrollProg / 0.82, 1)) * 40}px ${60 + (1 - Math.min(scrollProg / 0.82, 1)) * 40}px rgba(99,102,241,${0.08 + (1 - Math.min(scrollProg / 0.82, 1)) * 0.18}))`,
           }}>
-            <div className="rounded-3xl overflow-hidden shadow-2xl" style={{ background: 'rgba(255,255,255,0.88)', backdropFilter: 'blur(32px)', border: '1px solid rgba(226,232,240,0.8)' }}>
-              <div className="flex items-center gap-2 px-5 py-3.5 border-b border-slate-100 bg-white/90">
+            <div className="rounded-3xl overflow-hidden" style={{
+              background: 'rgba(255,255,255,0.95)',
+              border: '1px solid rgba(226,232,240,0.9)',
+              boxShadow: '0 40px 80px -20px rgba(0,0,0,0.18), 0 8px 24px -4px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,1)',
+            }}>
+              <div className="flex items-center gap-2 px-5 py-3.5 bg-slate-50/80 border-b border-slate-100">
                 <div className="flex gap-1.5">
-                  <div className="w-3 h-3 rounded-full bg-red-300"></div>
-                  <div className="w-3 h-3 rounded-full bg-yellow-300"></div>
-                  <div className="w-3 h-3 rounded-full bg-green-300"></div>
+                  <div className="w-3 h-3 rounded-full bg-red-400"></div>
+                  <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+                  <div className="w-3 h-3 rounded-full bg-green-400"></div>
                 </div>
-                <span className="text-xs text-slate-400 font-medium ml-2">portal.orbyss.one</span>
+                <div className="flex-1 flex justify-center">
+                  <div className="px-3 py-1 rounded-md bg-white border border-slate-200 text-xs text-slate-400 font-medium">portal.orbyss.one</div>
+                </div>
               </div>
               <div className="p-6 space-y-4 pointer-events-none select-none">
                 <div className="flex items-center justify-between">
@@ -322,7 +335,7 @@ export default function Home() {
                     { label: 'Open Alerts', value: '0', icon: 'notifications' },
                     { label: 'Staff On Site', value: '68', icon: 'groups' },
                   ].map(c => (
-                    <div key={c.label} className="p-4 rounded-2xl bg-white/70 border border-slate-100">
+                    <div key={c.label} className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
                       <div className="flex items-center justify-between mb-2">
                         <span className="material-symbols-outlined text-slate-400 text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>{c.icon}</span>
                         <span className="w-2 h-2 rounded-full bg-green-400"></span>
@@ -332,7 +345,7 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-                <div className="p-4 rounded-2xl bg-white/70 border border-slate-100">
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
                   <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Recent Activity</div>
                   {[
                     { time: '8:42 AM', text: 'Visitor John Smith checked in', dot: 'bg-green-400' },
@@ -353,16 +366,17 @@ export default function Home() {
           </div>
 
           {/* CTA */}
-          <div className="relative z-10 text-center" style={{
-            opacity: Math.max(0, (scrollProg - 0.78) / 0.18),
-            transform: `translateY(${Math.max(0, (1 - (scrollProg - 0.78) / 0.18)) * 16}px)`,
+          <div className="relative z-10 text-center mt-6 px-6" style={{
+            opacity: Math.max(0, (scrollProg - 0.8) / 0.16),
+            transform: `translateY(${Math.max(0, (1 - (scrollProg - 0.8) / 0.16)) * 20}px)`,
           }}>
-            <p className="text-sm font-semibold text-slate-400 mb-3">This is just one of our systems — take a guided walkthrough.</p>
-            <a href="/tutorial" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-primary transition-all duration-300 hover:scale-105">
+            <p className="text-sm font-semibold text-slate-400 mb-4">This is just one of our systems — explore it with a guided walkthrough.</p>
+            <a href="/tutorial" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-indigo-600 transition-all duration-300 hover:scale-105 shadow-lg shadow-slate-900/20">
               Try the Emergency Management Tutorial
               <span className="material-symbols-outlined text-base">arrow_forward</span>
             </a>
           </div>
+
         </div>
       </div>
 
