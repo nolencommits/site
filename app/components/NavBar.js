@@ -144,7 +144,7 @@ export default function NavBar() {
     <nav className="fixed top-0 w-full z-50 bg-white/40 backdrop-blur-xl border-b border-white/20">
       <div className="flex justify-between items-center max-w-7xl mx-auto px-8 py-6">
         <Link href="/" className="text-2xl font-black text-slate-900 font-manrope antialiased tracking-tight">
-          Tailored Solutions
+          Orbyss
         </Link>
         <div ref={navRef} className="flex items-center gap-4" style={{ position: 'relative', borderRadius: '100px', padding: '4px' }}>
           <canvas ref={navCvRef} style={{ position: 'absolute', inset: 0, borderRadius: '100px', pointerEvents: 'none', display: 'block' }} />

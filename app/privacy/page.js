@@ -19,7 +19,7 @@ export default function Privacy() {
             <section>
               <h2 className="text-2xl font-bold text-on-surface mb-3">1. Introduction</h2>
               <p>
-                Tailored Solutions ("we," "us," "our," or "Company") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.
+                Orbyss ("we," "us," "our," or "Company") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.
               </p>
             </section>
 
@@ -83,14 +83,14 @@ export default function Privacy() {
 
       <footer className="w-full py-12 bg-white/40 border-t border-slate-200/50 backdrop-blur-md font-manrope text-sm flex flex-col items-center px-12 relative z-10">
         <div className="font-bold text-slate-900 mb-6">
-          Tailored Solutions
+          Orbyss
         </div>
         <div className="flex gap-8 items-center justify-center mb-8">
           <a className="text-slate-500 hover:text-primary transition-colors font-medium" href="/privacy">Privacy Policy</a>
           <a className="text-slate-500 hover:text-primary transition-colors font-medium" href="/terms">Terms of Service</a>
         </div>
         <div className="text-slate-400 font-medium">
-          © 2024 Tailored Solutions.
+          © 2024 Orbyss.
         </div>
       </footer>
     </>

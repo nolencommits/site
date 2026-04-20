@@ -83,7 +83,7 @@ const STEPS = [
   {
     section: 'Complete',
     title: "You're ready.",
-    description: "You've completed the administrator walkthrough. Your school is in good hands. A Tailored Solutions team member will reach out within one business day to complete your live configuration.",
+    description: "You've completed the administrator walkthrough. Your school is in good hands. A Orbyss team member will reach out within one business day to complete your live configuration.",
     hint: null,
     demo: 'complete',
   },
@@ -549,7 +549,7 @@ export default function Tutorial() {
 
       <div className="relative z-10 min-h-screen flex flex-col">
         <nav className="w-full bg-white/40 backdrop-blur-xl border-b border-white/20 px-6 py-4 flex items-center justify-between">
-          <a href="/" className="text-lg font-black text-slate-900 tracking-tight">Tailored Solutions</a>
+          <a href="/" className="text-lg font-black text-slate-900 tracking-tight">Orbyss</a>
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-slate-400 uppercase tracking-widest hidden md:block">Admin Tutorial</span>
             <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse hidden md:block"></span>

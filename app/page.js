@@ -162,7 +162,7 @@ export default function Home() {
       <nav className="fixed top-0 w-full z-50 bg-white/40 backdrop-blur-xl border-b border-white/20">
         <div className="flex justify-between items-center max-w-7xl mx-auto px-8 py-6">
           <div className="text-2xl font-black text-slate-900 font-manrope antialiased tracking-tight">
-            Tailored Solutions
+            Orbyss
           </div>
           <div ref={navRef} className="flex items-center gap-4" style={{ position: 'relative', borderRadius: '100px', padding: '4px' }}>
             <canvas ref={navCvRef} style={{ position: 'absolute', inset: 0, borderRadius: '100px', pointerEvents: 'none', display: 'block' }} />
@@ -254,12 +254,12 @@ export default function Home() {
       </main>
 
       <footer className="w-full py-12 bg-white/40 border-t border-slate-200/50 backdrop-blur-md font-manrope text-sm flex flex-col items-center px-12 relative z-10">
-        <div className="font-bold text-slate-900 mb-6">Tailored Solutions</div>
+        <div className="font-bold text-slate-900 mb-6">Orbyss</div>
         <div className="flex gap-8 items-center justify-center mb-8">
           <a className="text-slate-500 hover:text-primary transition-colors font-medium" href="/privacy" onClick={e => { e.stopPropagation(); window.location.href='/privacy' }}>Privacy Policy</a>
           <a className="text-slate-500 hover:text-primary transition-colors font-medium" href="/terms" onClick={e => { e.stopPropagation(); window.location.href='/terms' }}>Terms of Service</a>
         </div>
-        <div className="text-slate-400 font-medium">© 2024 Tailored Solutions.</div>
+        <div className="text-slate-400 font-medium">© 2024 Orbyss.</div>
       </footer>
     </>
   )

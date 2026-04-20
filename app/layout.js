@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ['latin'] })
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' })
 
 export const metadata = {
-  title: 'Tailored Solutions',
+  title: 'Orbyss',
   description: 'Future-Proofing Schools.',
 }
 

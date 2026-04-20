@@ -26,7 +26,7 @@ export default function Terms() {
             <section>
               <h2 className="text-2xl font-bold text-on-surface mb-3">2. Use License</h2>
               <p>
-                Permission is granted to temporarily download one copy of the materials (information or software) on Tailored Solutions' website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title, and under this license you may not:
+                Permission is granted to temporarily download one copy of the materials (information or software) on Orbyss' website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title, and under this license you may not:
               </p>
               <ul className="list-disc list-inside mt-2 space-y-2">
                 <li>Modifying or copying the materials</li>
@@ -40,35 +40,35 @@ export default function Terms() {
             <section>
               <h2 className="text-2xl font-bold text-on-surface mb-3">3. Disclaimer</h2>
               <p>
-                The materials on Tailored Solutions' website are provided on an 'as is' basis. Tailored Solutions makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.
+                The materials on Orbyss' website are provided on an 'as is' basis. Orbyss makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.
               </p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-on-surface mb-3">4. Limitations</h2>
               <p>
-                In no event shall Tailored Solutions or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on Tailored Solutions' website.
+                In no event shall Orbyss or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on Orbyss' website.
               </p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-on-surface mb-3">5. Accuracy of Materials</h2>
               <p>
-                The materials appearing on Tailored Solutions' website could include technical, typographical, or photographic errors. Tailored Solutions does not warrant that any of the materials on its website are accurate, complete, or current. Tailored Solutions may make changes to the materials contained on its website at any time without notice.
+                The materials appearing on Orbyss' website could include technical, typographical, or photographic errors. Orbyss does not warrant that any of the materials on its website are accurate, complete, or current. Orbyss may make changes to the materials contained on its website at any time without notice.
               </p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-on-surface mb-3">6. Links</h2>
               <p>
-                Tailored Solutions has not reviewed all of the sites linked to its website and is not responsible for the contents of any such linked site. The inclusion of any link does not imply endorsement by Tailored Solutions of the site. Use of any such linked website is at the user's own risk.
+                Orbyss has not reviewed all of the sites linked to its website and is not responsible for the contents of any such linked site. The inclusion of any link does not imply endorsement by Orbyss of the site. Use of any such linked website is at the user's own risk.
               </p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-on-surface mb-3">7. Modifications</h2>
               <p>
-                Tailored Solutions may revise these terms of service for its website at any time without notice. By using this website, you are agreeing to be bound by the then current version of these terms of service.
+                Orbyss may revise these terms of service for its website at any time without notice. By using this website, you are agreeing to be bound by the then current version of these terms of service.
               </p>
             </section>
 
@@ -88,14 +88,14 @@ export default function Terms() {
 
       <footer className="w-full py-12 bg-white/40 border-t border-slate-200/50 backdrop-blur-md font-manrope text-sm flex flex-col items-center px-12 relative z-10">
         <div className="font-bold text-slate-900 mb-6">
-          Tailored Solutions
+          Orbyss
         </div>
         <div className="flex gap-8 items-center justify-center mb-8">
           <a className="text-slate-500 hover:text-primary transition-colors font-medium" href="/privacy">Privacy Policy</a>
           <a className="text-slate-500 hover:text-primary transition-colors font-medium" href="/terms">Terms of Service</a>
         </div>
         <div className="text-slate-400 font-medium">
-          © 2024 Tailored Solutions.
+          © 2024 Orbyss.
         </div>
       </footer>
     </>
