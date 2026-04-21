@@ -270,7 +270,7 @@ export default function Home() {
 
       {/* Scroll-driven admin panel reveal */}
       <div ref={scrollSectionRef} style={{ height: '220vh' }} className="relative z-10">
-        <div className="sticky top-0 h-screen flex items-center justify-center">
+        <div className="sticky top-0 h-screen flex flex-col items-center" style={{ paddingTop: '88px', paddingBottom: '80px' }}>
 
           {/* White bg fade */}
           <div className="absolute inset-0 pointer-events-none" style={{ background: '#f8faff', opacity: Math.min(1, scrollProg / 0.18) }} />
@@ -280,9 +280,9 @@ export default function Home() {
             background: `radial-gradient(ellipse 70% 50% at 50% 62%, rgba(99,102,241,${Math.min(0.18, scrollProg * 0.22)}) 0%, rgba(59,130,246,${Math.min(0.10, scrollProg * 0.13)}) 45%, transparent 75%)`,
           }} />
 
-          {/* Header — pinned just below nav */}
-          <div className="absolute left-0 right-0 z-20 text-center px-6" style={{
-            top: '112px',
+          {/* Header — stacked above screen mock */}
+          <div className="relative z-20 text-center px-6 w-full flex-shrink-0" style={{
+            paddingTop: '20px',
             opacity: Math.min(1, scrollProg / 0.18),
             transform: `translateY(${Math.max(0, (1 - scrollProg / 0.18) * 20)}px)`,
           }}>
@@ -293,8 +293,9 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">Our Emergency Management System</h2>
           </div>
 
-          {/* Screen mock — centered in viewport */}
-          <div className="relative z-10 w-full max-w-4xl px-6" style={{
+          {/* Screen mock — below header */}
+          <div className="relative z-10 w-full max-w-4xl px-6 flex-shrink-0" style={{
+            marginTop: '24px',
             transform: `perspective(700px) rotateX(${Math.max(0, (1 - scrollProg / 0.82) * 76)}deg) scale(${0.28 + Math.min(scrollProg / 0.82, 1) * 0.58})`,
             opacity: Math.min(1, scrollProg / 0.06),
             transformOrigin: 'center 30%',
@@ -306,7 +307,7 @@ export default function Home() {
               border: '1px solid rgba(226,232,240,0.9)',
               boxShadow: '0 40px 80px -20px rgba(0,0,0,0.18), 0 8px 24px -4px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,1)',
             }}>
-              <div className="flex items-center gap-2 px-5 py-3.5 bg-slate-50/80 border-b border-slate-100">
+              <div className="flex items-center gap-2 px-4 py-3 bg-slate-50/80 border-b border-slate-100">
                 <div className="flex gap-1.5">
                   <div className="w-3 h-3 rounded-full bg-red-400"></div>
                   <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
@@ -316,7 +317,7 @@ export default function Home() {
                   <div className="px-3 py-1 rounded-md bg-white border border-slate-200 text-xs text-slate-400 font-medium">portal.orbyss.one</div>
                 </div>
               </div>
-              <div className="p-6 space-y-4 pointer-events-none select-none">
+              <div className="p-4 space-y-3 pointer-events-none select-none">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500 shadow-lg shadow-red-200">
                     <span className="material-symbols-outlined text-white text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>crisis_alert</span>
