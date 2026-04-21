@@ -281,8 +281,8 @@ export default function Home() {
           }} />
 
           {/* Header — pinned just below nav */}
-          <div className="absolute left-0 right-0 z-10 text-center px-6" style={{
-            top: '96px',
+          <div className="absolute left-0 right-0 z-20 text-center px-6" style={{
+            top: '112px',
             opacity: Math.min(1, scrollProg / 0.18),
             transform: `translateY(${Math.max(0, (1 - scrollProg / 0.18) * 20)}px)`,
           }}>
