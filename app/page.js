@@ -269,7 +269,7 @@ export default function Home() {
       </main>
 
       {/* Scroll-driven admin panel reveal */}
-      <div ref={scrollSectionRef} style={{ height: '280vh' }} className="relative z-10">
+      <div ref={scrollSectionRef} style={{ height: '320vh' }} className="relative z-10">
         <div className="sticky top-0 h-screen flex flex-col items-center" style={{ paddingTop: '88px', paddingBottom: '32px' }}>
 
           {/* White bg fade */}
@@ -369,9 +369,9 @@ export default function Home() {
 
           {/* CTA — in flex flow, always below screen mock */}
           <div className="relative z-30 mt-auto w-full flex-shrink-0 text-center px-6 pt-6" style={{
-            opacity: Math.max(0, (scrollProg - 0.8) / 0.16),
-            transform: `translateY(${Math.max(0, (1 - (scrollProg - 0.8) / 0.16)) * 16}px)`,
-            pointerEvents: scrollProg > 0.85 ? 'auto' : 'none',
+            opacity: Math.max(0, (scrollProg - 0.7) / 0.12),
+            transform: `translateY(${Math.max(0, (1 - (scrollProg - 0.7) / 0.12)) * 16}px)`,
+            pointerEvents: scrollProg > 0.75 ? 'auto' : 'none',
           }}>
             <p className="text-sm font-semibold text-slate-400 mb-4">This is just one of our systems — explore it with a guided walkthrough.</p>
             <a href="/tutorial" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-indigo-600 transition-all duration-300 hover:scale-105 shadow-lg shadow-slate-900/20">
