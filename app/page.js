@@ -269,7 +269,7 @@ export default function Home() {
       </main>
 
       {/* Scroll-driven admin panel reveal */}
-      <div ref={scrollSectionRef} style={{ height: '220vh' }} className="relative z-10">
+      <div ref={scrollSectionRef} style={{ height: '280vh' }} className="relative z-10">
         <div className="sticky top-0 h-screen flex flex-col items-center" style={{ paddingTop: '88px', paddingBottom: '32px' }}>
 
           {/* White bg fade */}
