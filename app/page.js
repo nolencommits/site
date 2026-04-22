@@ -282,7 +282,7 @@ export default function Home() {
 
           {/* Header — stacked above screen mock */}
           <div className="relative z-20 text-center px-6 w-full flex-shrink-0" style={{
-            paddingTop: '20px',
+            paddingTop: '56px',
             opacity: Math.min(1, scrollProg / 0.18),
             transform: `translateY(${Math.max(0, (1 - scrollProg / 0.18) * 20)}px)`,
           }}>
@@ -368,14 +368,14 @@ export default function Home() {
           </div>
 
           {/* CTA — pinned above bottom edge */}
-          <div className="absolute bottom-10 left-0 right-0 z-10 text-center px-6" style={{
+          <div className="absolute bottom-16 left-0 right-0 z-30 text-center px-6" style={{
             opacity: Math.max(0, (scrollProg - 0.8) / 0.16),
             transform: `translateY(${Math.max(0, (1 - (scrollProg - 0.8) / 0.16)) * 20}px)`,
           }}>
             <p className="text-sm font-semibold text-slate-400 mb-4">This is just one of our systems — explore it with a guided walkthrough.</p>
             <a href="/tutorial" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-indigo-600 transition-all duration-300 hover:scale-105 shadow-lg shadow-slate-900/20">
               Try the Emergency Management Tutorial
-              <span className="material-symbols-outlined text-base">arrow_forward</span>
+              <span className="material-symbols-outlined text-base leading-none" style={{ verticalAlign: 'middle' }}>arrow_forward</span>
             </a>
           </div>
 
