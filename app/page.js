@@ -296,6 +296,8 @@ export default function Home() {
           {/* Screen mock — below header */}
           <div className="relative z-10 w-full max-w-4xl px-6 flex-shrink-0" style={{
             marginTop: '24px',
+            maxHeight: 'calc(100vh - 480px)',
+            overflow: 'hidden',
             transform: `perspective(700px) rotateX(${Math.max(0, (1 - scrollProg / 0.82) * 76)}deg) scale(${0.28 + Math.min(scrollProg / 0.82, 1) * 0.58})`,
             opacity: Math.min(1, scrollProg / 0.06),
             transformOrigin: 'center 30%',
@@ -367,8 +369,8 @@ export default function Home() {
             </div>
           </div>
 
-          {/* CTA — in flex flow, always below screen mock */}
-          <div className="relative z-30 mt-auto w-full flex-shrink-0 text-center px-6 pt-6" style={{
+          {/* CTA — below screen mock */}
+          <div className="relative z-30 w-full flex-shrink-0 text-center px-6 pt-6" style={{
             opacity: Math.max(0, (scrollProg - 0.7) / 0.12),
             transform: `translateY(${Math.max(0, (1 - (scrollProg - 0.7) / 0.12)) * 16}px)`,
             pointerEvents: scrollProg > 0.75 ? 'auto' : 'none',
